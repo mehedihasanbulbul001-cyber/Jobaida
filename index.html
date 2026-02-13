@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For sreoshy 💘</title>
+<style>
+body{
+text-align:center;
+font-family:'Arial', sans-serif;
+background: #ffccd5;
+overflow:hidden;
+margin: 0;
+padding: 0;
+}
+
+#main-image, #result img {
+position: absolute;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+object-fit: cover;
+z-index: -1;
+}
+
+h1{
+margin-top:100px;
+font-size:38px;
+color: white;
+text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+transition: 0.3s;
+position: relative;
+z-index: 1;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+margin:20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+transition:0.2s;
+position: relative;
+z-index: 1;
+box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#222;
+color:white;
+position:absolute;
+}
+
+.heart, .popup-text {
+position:absolute;
+animation:float 5s linear forwards;
+pointer-events: none;
+z-index: 2;
+}
+
+.heart {
+color:#ff4d6d;
+font-size: 22px;
+}
+
+.popup-text {
+font-weight: bold;
+font-size: 28px;
+color: white;
+text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+.huge-popup {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%) scale(0);
+width: 100%;
+text-align: center;
+z-index: 10;
+animation: popInBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Specific styling for the NO text */
+.no-text {
+color: white;
+font-size: clamp(50px, 10vw, 100px);
+font-weight: bold;
+text-shadow: 4px 4px 15px rgba(0,0,0,0.9);
+}
+
+/* Specific styling for the YES curved text */
+.svg-text {
+fill: #ff4d6d;
+font-family: 'Arial', sans-serif;
+font-weight: bold;
+text-shadow: 4px 4px 15px rgba(0,0,0,0.9), 0 0 20px #ffb3c6;
+}
+
+@keyframes popInBounce {
+0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+80% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@keyframes float{
+0%{
+transform: translateY(0) scale(1);
+opacity: 1;
+}
+100%{
+transform: translateY(-900px) scale(1.5);
+opacity: 0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="yes-audio" loop>
+<source src="yes.mp3" type="audio/mpeg">
+</audio>
+<audio id="no-audio">
+<source src="no.mp3" type="audio/mpeg">
+</audio>
+
+<img id="main-image" src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyejBsa3ZhOHQ2ZXhwZDJhZHE3eGh1NDZnaWo1c3gxNTRzN3h2aWhhciZlcD12MV9naWZzX3NlYXJjaCZjdD1n/NxC8VtyxqhMtpLoEEN/200w.gif">
+
+<h1 id="main-heading">Jobaida... 💕<br><span id="question">Will You Be My Valentine?</span></h1>
+
+<button id="yes">Yes 💖</button>
+<button id="no">No 😈</button>
+
+<div id="result"></div>
+
+<script>
+
+let noButton = document.getElementById("no");
+let yesButton = document.getElementById("yes");
+let result = document.getElementById("result");
+let mainImage = document.getElementById("main-image");
+let mainHeading = document.getElementById("main-heading");
+
+let yesAudio = document.getElementById("yes-audio");
+let noAudio = document.getElementById("no-audio");
+
+let attempts = 0;
+
+const yayPhrases = ["Yayyy! 🎉", "yay! 🥳", "Yayyy!", "🎉", "🥳", "YAYYY! 🎉🥳"];
+
+noButton.addEventListener("mouseover", function() {
+attempts++;
+if(attempts <= 3){
+let x = Math.random() * (window.innerWidth - 100);
+let y = Math.random() * (window.innerHeight - 50);
+noButton.style.left = x + "px";
+noButton.style.top = y + "px";
+} else {
+document.querySelectorAll('.huge-popup').forEach(e => e.remove());
+
+result.innerHTML = "<img src='https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyZndjYmpsMGU4MXQ4cWlzOTZqNXg1azZ6bWdwYXR1ZGVrbjc1dXM0ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eKrgVyZ7zLvJrgZNZn/giphy.gif'>";
+noButton.style.display = "none";
+// YES BUTTON STAYS VISIBLE NOW
+mainImage.style.display = "none";
+mainHeading.style.display = "none";
+
+let noMessage = document.createElement("div");
+noMessage.classList.add("huge-popup", "no-text");
+noMessage.innerHTML = "NOT HAPPENING";
+document.body.appendChild(noMessage);
+
+createNoEmojis();
+noAudio.play();
+}
+});
+
+yesButton.addEventListener("click", function() {
+document.querySelectorAll('.huge-popup').forEach(e => e.remove());
+
+// STOPS THE "NO" AUDIO IF SHE CLICKS YES AFTERWARD
+noAudio.pause();
+noAudio.currentTime = 0;
+
+result.innerHTML = "<img src='https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyZDdyMm14bmhrNjF2emo4ajJnZXgwOXl2cDYwdDR5OWN4OWU3aW01NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5GdhgaBpA3oCA/giphy.gif'>";
+mainImage.style.display = "none";
+yesButton.style.display = "none";
+noButton.style.display = "none";
+mainHeading.style.display = "none";
+
+let yesMessage = document.createElement("div");
+yesMessage.classList.add("huge-popup");
+yesMessage.style.top = "25%";
+
+yesMessage.innerHTML = `
+<svg viewBox="0 0 1000 400" style="width: 100%; max-width: 800px; overflow: visible;">
+<path id="curve" d="M 50,350 Q 500,-20 950,350" fill="transparent" />
+<text class="svg-text" font-size="80">
+<textPath href="#curve" startOffset="50%" text-anchor="middle">
+Happy valentine day baby
+</textPath>
+</text>
+</svg>
+`;
+document.body.appendChild(yesMessage);
+
+createHearts();
+createPopups();
+yesAudio.play();
+});
+
+function createHearts(){
+for(let i=0; i<40; i++){
+let heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤";
+heart.style.left = Math.random() * window.innerWidth + "px";
+heart.style.top = (Math.random() * 400 + 400) + "px";
+heart.style.animationDelay = Math.random() * 2 + "s";
+document.body.appendChild(heart);
+}
+}
+
+function createPopups(){
+for(let i=0; i<30; i++){
+let text = document.createElement("div");
+text.classList.add("popup-text");
+text.innerHTML = yayPhrases[Math.floor(Math.random() * yayPhrases.length)];
+text.style.left = Math.random() * (window.innerWidth - 100) + "px";
+text.style.top = (Math.random() * 500 + 300) + "px";
+text.style.animationDelay = Math.random() * 3 + "s";
+document.body.appendChild(text);
+}
+}
+
+function createNoEmojis(){
+for(let i=0; i<30; i++){
+let emoji = document.createElement("div");
+emoji.classList.add("popup-text");
+emoji.innerHTML = "🫩";
+emoji.style.left = Math.random() * window.innerWidth + "px";
+emoji.style.top = (Math.random() * 500 + 300) + "px";
+emoji.style.animationDelay = Math.random() * 3 + "s";
+document.body.appendChild(emoji);
+}
+}
+
+</script>
+
+</body>
+</html>
